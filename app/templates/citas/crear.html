@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-success text-white">
+        <h3 class="mb-0">
+            <i class="fas fa-plus"></i> Agendar Nueva Cita
+        </h3>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="fecha" class="form-label">
+                    <i class="fas fa-calendar-day"></i> Fecha:
+                </label>
+                <input type="date" class="form-control" id="fecha" name="fecha" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="hora" class="form-label">
+                    <i class="fas fa-clock"></i> Hora:
+                </label>
+                <input type="time" class="form-control" id="hora" name="hora" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="medico_id" class="form-label">
+                    <i class="fas fa-user-md"></i> Médico:
+                </label>
+                <select class="form-control" id="medico_id" name="medico_id" required>
+                    <option value="">Seleccione un médico</option>
+                    {% for m in medicos %}
+                    <option value="{{ m.id }}">{{ m.nombre }} - {{ m.especialidad }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="paciente_id" class="form-label">
+                    <i class="fas fa-user"></i> Paciente:
+                </label>
+                <select class="form-control" id="paciente_id" name="paciente_id" required>
+                    <option value="">Seleccione un paciente</option>
+                    {% for p in pacientes %}
+                    <option value="{{ p.id }}">{{ p.nombre }} - {{ p.telefono }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Guardar Cita
+                </button>
+                <a href="/citas" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

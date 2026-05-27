@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>➕ Crear Nuevo Médico</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre completo:</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="especialidad" class="form-label">Especialidad:</label>
+        <input type="text" class="form-control" id="especialidad" name="especialidad" required>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+    <a href="/medicos" class="btn btn-secondary">❌ Cancelar</a>
+</form>
+{% endblock %}

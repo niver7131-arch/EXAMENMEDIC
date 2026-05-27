@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📋 Lista de Médicos</h2>
+<a href="/medicos/crear" class="btn btn-success mb-3">➕ Nuevo Médico</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in medicos %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.nombre }}</td>
+            <td>{{ m.especialidad }}</td>
+            <td>
+                <a href="/medicos/editar/{{ m.id }}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                <a href="/medicos/eliminar/{{ m.id }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este médico?')">🗑️ Eliminar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" class="text-center">No hay médicos registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">🏠 Volver</a>
+{% endblock %}

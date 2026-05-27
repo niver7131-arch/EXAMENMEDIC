@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="display-4 mb-4">🏥 Sistema MediControl</h1>
+        <p class="lead">Gestión de médicos, pacientes y citas médicas</p>
+        <hr class="my-4">
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-1">👨‍⚕️</h1>
+                <h5 class="card-title">Médicos</h5>
+                <p class="card-text">Gestionar especialistas médicos</p>
+                <a href="/medicos" class="btn btn-primary">Ver Médicos</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-1">👤</h1>
+                <h5 class="card-title">Pacientes</h5>
+                <p class="card-text">Gestionar pacientes registrados</p>
+                <a href="/pacientes" class="btn btn-success">Ver Pacientes</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-1">📅</h1>
+                <h5 class="card-title">Citas</h5>
+                <p class="card-text">Gestionar citas médicas</p>
+                <a href="/citas" class="btn btn-info">Ver Citas</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info text-center">
+            <strong>📊 Estadísticas</strong><br>
+            👨‍⚕️ Médicos: {{ medicos_count }} | 👤 Pacientes: {{ pacientes_count }} | 📅 Citas: {{ citas_count }}
+        </div>
+    </div>
+</div>
+{% endblock %}
